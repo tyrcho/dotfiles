@@ -103,6 +103,11 @@ Before writing documentation:
 
 **CRITICAL**: Always include source links when providing information.
 
+When writing about numbers or facts, give links that let a human or an agent verify them independently.
+
+- **Every count or metric** in a report or slide links to the query that produced it: Datadog query or notebook, JQL, SQL. A number without its query is not done.
+- **Every fact** links to its source: code permalink, doc, ticket, Slack thread.
+
 **Format:**
 ```markdown
 [Your answer]

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-03
+
+- `rules/tools/Google Workspace MCP.md`: new "Concurrent edits" section. Pass a revision ID where the tool takes one (Slides `batch_update`); the Docs edit tools take none yet, so re-read right before each index-based edit; on a rejected edit, re-read, recompute indices, retry (from the agent friction report)
+- `rules/process/git-workflows.md`: check you hold the latest version right before each change to any file likely to get concurrent edits (Drive files, Markdown notes while iterating with Michel)
+- `rules/writing-style.md`: every count or metric links to the query that produced it (Datadog, JQL, SQL), and every fact to a source a human or an agent can verify independently (from the agent friction report)
+
 ## 2026-11-26
 
 - `CLAUDE.md`: when a rule already allows an action, do it and say so instead of asking (from the 48 h agent friction report: 3 avoidable questions)

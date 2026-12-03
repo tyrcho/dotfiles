@@ -79,6 +79,8 @@ If collisions slow the task noticeably (about 3 or more waits in one task), sugg
 ### Files Michel edits by hand
 Michel edits these between requests: PR descriptions, Datadog dashboards, Google Docs, and Markdown files in his Obsidian vaults (the notes vault, `cloud-obs-wiki`). Re-read the live version right before each change and edit that, never a copy from earlier in the session. Keep his wording and structure.
 
+The same applies to any file likely to get concurrent edits: Google Drive files, and Markdown notes while iterating with Michel. Check you hold the latest version right before each change, not only at the start of the task. Where the tool has a revision check, use it (see "Concurrent edits" in `Google Workspace MCP.md`).
+
 ### GitHub Integration
 - Always use `gh` CLI for GitHub operations
 - Always create PRs as **draft** (`gh pr create --draft`)
