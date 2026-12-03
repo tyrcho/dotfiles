@@ -22,6 +22,14 @@ Styles are additive: passing `text_color` leaves bold/italic/font intact. Always
 
 **Never use `append_text` when you want formatting applied.**
 
+## Concurrent edits
+
+Michel and others may edit the same file while you work. An index-based edit (`insert_markdown` with `index`, `format_text`, `update_paragraph_style`, `replace_text`, batch updates) must not land on text that moved.
+
+- **Where the tool takes a revision ID, pass it.** `batch_update` (Slides) takes `revision_id`: use the `revisionId` from the `get_presentation` call you computed the indices from. The API then rejects the edit if the file changed since.
+- **The Docs edit tools take none yet** (they do not send `writeControl.requiredRevisionId`). Call `read_document` right before each index-based edit, compute the indices from that read, and edit at once. Never reuse indices from an earlier read.
+- **On a rejected edit or a changed `revisionId`:** re-read, recompute the indices, retry.
+
 ## Known gaps — plan around these
 
 **Nested lists** are flattened. The parser does not increase the nesting level. Nested items become top-level bullets with the literal text `  - child`.
