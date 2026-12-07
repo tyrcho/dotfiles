@@ -32,17 +32,6 @@
         "mcp-remote",
         "https://google-calendar-mcp-server-834963730936.us-central1.run.app/mcp"
       ]
-    },
-    "snowflake": {
-      "command": "sh",
-      "args": [
-        "-c",
-        "uvx --python 3.12 --python-preference=managed --from git+https://github.com/Snowflake-Labs/mcp mcp-server-snowflake --service-config-file ~/.config/mcp/snowflake-config.yaml --authenticator externalbrowser --transport stdio --user \"$(whoami)@datadoghq.com\""
-      ],
-      "env": {
-        "SNOWFLAKE_ACCOUNT": "sza96462.us-east-1",
-        "SNOWFLAKE_DATABASE": "REPORTING"
-      }
     }
   }
 }
