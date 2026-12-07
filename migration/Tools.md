@@ -76,7 +76,7 @@ Everything below marked **Brewfile** comes from that command.
 | docker, colima | Brewfile | `colima start`; `~/.docker/config.json` re-created on login |
 | tfenv / terraform | Brewfile | `tfenv install` the versions you use |
 | Vault | Brewfile (`datadog/tap/vault`) | re-auth |
-| Snowflake MCP | runs via `uvx` | `.config/mcp/snowflake-config.yaml` dotfiles |
+| Snowflake MCP | hosted by ADP, via wmux | `wmux configure enable --id mcp.snowflake`, then `wmux auth ui` |
 
 ## Languages
 

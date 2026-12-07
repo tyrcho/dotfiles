@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-07
+
+- Snowflake MCP now comes from the ADP-hosted server through wmux (`mcp.snowflake`), so nothing runs on the laptop. Dropped the old local server: the `snowflake` stdio entry in `.claude/mcp.json` and `migration/claude-mcp-servers.json`, and the unused `.config/mcp/snowflake-config.yaml`. `migration/Tools.md` gives the new setup steps
+
 ## 2026-12-03
 
 - `rules/tools/Google Workspace MCP.md`: new "Concurrent edits" section. Pass a revision ID where the tool takes one (Slides `batch_update`); the Docs edit tools take none yet, so re-read right before each index-based edit; on a rejected edit, re-read, recompute indices, retry (from the agent friction report)
