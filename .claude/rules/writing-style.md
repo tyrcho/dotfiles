@@ -11,6 +11,8 @@ Use **bold** and *italic* to put emphasis or structure.
 
 Write for colleagues using simple words. Favor clarity and **being concise**. Write as a human, for a human reader.
 
+Write for a reader who did not see this session: no session labels or draft codes (C3, B2), link the ticket instead of copying its dates or owner, no notes on why you wrote something.
+
 Avoid duplicating information. Each paragraph or concept should appear only in one place. Reorganise and move text as needed.
 
 ### DONT
