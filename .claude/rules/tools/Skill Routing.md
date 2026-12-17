@@ -11,5 +11,6 @@ Pick the skill from the ask. Michel should not have to name it or give its path.
 | Team year-end recap | `team-wrapped:wrapped` |
 | Export a Google Doc, Sheet or Slides to Markdown | gworkspace-export: `gdoc-export`, `gsheet-export`, `gslides-export` |
 | Find a past session | `find-session` |
+| Review the writing or style of a note, doc, PR description or epic | `writing-review` |
 
 The clobs plugins live in `ddoghq-sandbox/experimental` under `teams/cloud-observability/claude-plugin-marketplace/`. When one is not installed, pull main and follow its `SKILL.md` from there instead of asking for the path.

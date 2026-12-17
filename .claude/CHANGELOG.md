@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-17
+
+- Added the `writing-review` skill: flags each sentence of an AI-written text that Michel would rewrite (session leaks, backstory tails, duplicates, vague referents, unexplained terms, packed sentences, open questions left in, over-precise detail, word rules), with the reason and a rewrite. Checks and examples come from his hand edits in the notes vault and on PR 16598. `scripts/word_check.py` catches the mechanical word rules; `make test` checks it on the samples in `tests/`. `writing-style.md` asks agents to run it before publishing long texts; `Skill Routing.md` routes "review the writing" asks to it
+
 ## 2026-12-07
 
 - Snowflake MCP now comes from the ADP-hosted server through wmux (`mcp.snowflake`), so nothing runs on the laptop. Dropped the old local server: the `snowflake` stdio entry in `.claude/mcp.json` and `migration/claude-mcp-servers.json`, and the unused `.config/mcp/snowflake-config.yaml`. `migration/Tools.md` gives the new setup steps
