@@ -10,6 +10,8 @@ Result of one review of the three samples by a fresh agent that read only `SKILL
 
 It left "Hari and Kat agree on the rollback plan" alone, as expected. Rewrites use `<placeholder>` for facts the text does not give (Liftr, RBP, missing links). One label is debatable: it tagged the `render_tab.py` line B, where the reason ("keep one place for links") is a short one the skill allows.
 
+Two reports came back for this run. The second also caught all 14, but over-applied T3 (it asked for a link on the reused link builder in a PR) and T1 (it asked to define IAM). `SKILL.md` now says files and functions in a PR need no link. The first report is below.
+
 ## Output
 
 ### Morning Brief.md

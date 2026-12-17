@@ -44,6 +44,8 @@ Every claim drawn from a Slack thread, ticket, doc, query or dashboard links its
 - words added only to carry links: "([#channel] [message])", "(see thread)", "(source: ...)". Move the link onto the words that make the claim;
 - a copy of what the link already shows (date, owner, status of a ticket).
 
+Files and functions in a PR description need no link: the diff shows them.
+
 ### T4 Full sentences
 
 Each sentence has a subject, a verb and a complement. Flag:
