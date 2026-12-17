@@ -2,7 +2,7 @@
 
 ## 2026-12-17
 
-- Added the `writing-review` skill: flags each sentence of an AI-written text that Michel would rewrite (session leaks, backstory tails, duplicates, vague referents, unexplained terms, packed sentences, open questions left in, over-precise detail, word rules), with the reason and a rewrite. Checks and examples come from his hand edits in the notes vault and on PR 16598. `scripts/word_check.py` catches the mechanical word rules; `make test` checks it on the samples in `tests/`. `writing-style.md` asks agents to run it before publishing long texts; `Skill Routing.md` routes "review the writing" asks to it
+- Added the `writing-review` skill: flags each sentence or bullet of an AI-written text that Michel would rewrite, with the reason and a rewrite. One check per theme Michel set on 2026-12-17 (reader and context, visible structure, evidence linked on the words, full sentences), plus backstory tails and the word rules. Examples come from Michel and from his hand edits in the notes vault and on PR 16598. `scripts/word_check.py` catches the word rules; `make test` checks it on the samples in `tests/`. `writing-style.md` states the four themes and asks agents to run the skill before publishing long texts; `Skill Routing.md` routes "review the writing" asks to it
 
 ## 2026-12-07
 

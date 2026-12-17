@@ -1,53 +1,78 @@
 ---
 name: writing-review
-description: Review AI-written text (a Markdown note, a doc, a PR description, a Jira epic, a Slack draft) against Michel's writing style and flag each sentence he would rewrite, with the reason and a proposed rewrite. Use when asked to "review the writing of X", "check the style", "is this readable", and run it yourself on your own long text before you publish it (PR description, vault note, doc, epic).
+description: Review AI-written text (a Markdown note, a doc, a PR description, a Jira epic, a morning brief) against Michel's four writing themes (reader and context, visible structure, linked evidence, full sentences) and flag each sentence or bullet he would rewrite, with the reason and a proposed rewrite. Use when asked to "review the writing of X", "check the style", "is this readable", and run it yourself on your own long text before you publish it.
 allowed-tools: Bash, Read
 ---
 
 ## When to run
 
 - **On demand:** "review the writing of <file / PR / doc>". Report the findings, change nothing unless asked.
-- **Before publishing:** after you draft a PR description, a vault note, a doc or an epic of more than about 10 lines, run this review on your own draft, apply the rewrites, then publish. Do not show the review unless asked.
+- **Before publishing:** after you draft a PR description, a vault note, a doc, an epic or a brief of more than about 10 lines, review your own draft, apply the rewrites, then publish. Do not show the review unless asked.
+- **Michel's own text:** flag what you find, but when he edits a text by hand, keep his wording and style. Never rewrite his edits back.
 
 ## How to run
 
-1. Get the text: a file path, `gh pr view <n> --json body --jq .body`, or your own draft. Skip code blocks, tables of data, YAML front matter and quoted text written by someone else.
-2. Run the word check. It catches the mechanical rules (em-dash, banned and wordy words) with line numbers:
+1. Get the text: a file path, `gh pr view <n> --json body --jq .body`, or your own draft. Skip code blocks, data tables, YAML front matter and quotes from other people.
+2. Find the reader line (T1). If there is none, the first finding is to add one. Judge every other check against that reader.
+3. Run the word check, which reports the mechanical rules with line numbers:
    ```
    ~/.claude/skills/writing-review/scripts/word_check.py FILE   # or - for stdin
    ```
-3. Read the text once as a reader who did not see the session that wrote it. For each sentence, apply the checks below. The bad and good examples for each check are in [examples.md](examples.md): read it before the first review in a session.
-4. Report only sentences you would rewrite. Several findings on one sentence give one rewrite. When a rewrite needs a fact the text does not give (what an acronym means, which other task), write a `<placeholder>`: never guess.
+4. Read the text as that reader, who did not see the session that wrote it. Apply the checks below. Michel's own bad and good examples for each are in [examples.md](examples.md): read it before the first review in a session.
+5. Report only what you would rewrite. One block per sentence or bullet, even with several findings. When a rewrite needs a fact the text does not give (what an acronym means, which link backs a claim), write a `<placeholder>`: never guess.
 
 ## Checks
 
-| ID | Flag a sentence that... |
-|---|---|
-| **S1 Session leak** | needs the session to make sense: draft codes (B1, C3), run numbers, "the layout Michel set", "both tasks", "as above in this run", notes on why you wrote it or what you verified. |
-| **S2 Backstory tail** | ends with a rationale, incident story or "confirmed live" aside after the rule or fact is already stated. Keep the rule, cut the tail. |
-| **S3 Duplicate** | repeats a point made elsewhere in the text, or copies what a link already shows (dates, owner, status of a linked ticket). |
-| **S4 Vague referent** | uses "it", "this", "they", "whichever", "the above", "item 3", "the night before" where the reader cannot tell what it points to, for example a sentence that starts with "It" after a sentence naming several things. Name the thing. |
-| **S5 Unexplained term** | uses an internal name, acronym, code or invented label (a task name, a framework phrase, a field name) the reader of this text may not know, with no link or short gloss. |
-| **S6 Packed sentence** | holds more than one idea: over about 30 words, three or more commas, a parenthesis plus a semicolon, or a "so ... which ..." chain. Split it or drop the minor part. |
-| **S7 Open question left in** | ends a finished note or description with a question or an "X or Y?" list the text never answers. Turn it into the decision, or move it to an explicit open questions list. |
-| **S8 Over-precise detail** | gives exact counts, dates or feature lists in a summary for leaders where a plain statement carries the point ("52 of 62 services" for "most services"). |
-| **W Word rules** | anything `word_check.py` reports: em-dash, "real/honest/genuine", intensifiers (simply, just, very), e.g./i.e./etc., corporate words (leverage, utilize, align, streamline, seamless, delve). The full list is in `~/.claude/rules/writing-style.md`. "Agree" is the plain word the rules ask for: never flag it. |
+### T1 Reader and context
 
-Do not flag: terse fragments in Michel's own notes, technical names inside backticks, sentences that are long only because they hold a link.
+The text names its expected readers near the top: team, manager, leaders, people outside the team, AI agents. Then flag:
+- an acronym not spelled out at its first use;
+- a system, technology, internal tool or invented label with no short definition and no link at its first use, unless the named reader knows it;
+- anything only the writing session explains: run numbers, draft codes (B1, C3), "both tasks", "the layout Michel set", notes on what you verified.
+
+### T2 Visible structure
+
+The layout shows how the information is organized. Flag:
+- a bullet or paragraph that holds two or more separate topics: split it into lines or sub-bullets;
+- a sentence with several clauses (three or more commas, a semicolon, nested parentheses, "so ... which ..."): split it, or cut its minor part;
+- an action for the reader buried in the middle of a paragraph: put it first or on its own line.
+
+### T3 Evidence linked on the words
+
+Every claim drawn from a Slack thread, ticket, doc, query or dashboard links its source. Flag:
+- a claim with no link to its source;
+- words added only to carry links: "([#channel] [message])", "(see thread)", "(source: ...)". Move the link onto the words that make the claim;
+- a copy of what the link already shows (date, owner, status of a ticket).
+
+### T4 Full sentences
+
+Each sentence has a subject, a verb and a complement. Flag:
+- a verbless line or fragment that states facts ("**597 bookmarks** in about 80 folders.");
+- "it", "this", "they", "whichever", "item 3", "the night before" where the reader could hesitate. Name the thing.
+
+Headings, labels before a colon and table cells are not sentences.
+
+### B Backstory tail
+
+A rule or fact followed by the story of how it was found ("confirmed live on...", "we found this when..."). Keep the rule, cut the story. A short reason that helps the next reader stays.
+
+### W Word rules
+
+Anything `word_check.py` reports: em-dash, "real/honest/genuine", intensifiers (simply, just, very), e.g./i.e./etc., corporate words (leverage, utilize, align, streamline, seamless, delve). The full list is in `~/.claude/rules/writing-style.md`. "Agree" is the plain word the rules ask for: never flag it.
 
 ## Output
 
-One block per flagged sentence, in text order:
+One block per flagged sentence or bullet, in text order:
 
 ```
-**L12 · S4 Vague referent, S6 Packed sentence**
-> Use whichever resolved to full names for the host, consistent with the other task's convention.
-Which lookup? "the other task" needs the session.
-→ Use the lookup (email or display name) that returned full names for the host, as `meeting-notes` does.
+**L12 · T2 Visible structure, T3 Evidence**
+> In GCP, the scrubber has no case for Dataproc clusters, so one customer's keys were stored unredacted ([#gcp-ints-ops](...) [thread](...)).
+Two facts in one sentence; the link sits on added words.
+→ The scrubber has no case for Dataproc clusters. So it [stored one customer's keys unredacted](...).
 ```
 
-End with one line: `N sentences flagged (S1: a, S2: b, ...)`, or `No sentence flagged.`
+End with one line: `N flagged (T1: a, T2: b, T3: c, T4: d, B: e, W: f)`, or `Nothing flagged.`
 
 ## Tests
 
-`tests/samples/` holds AI-written texts with the sentences that must be flagged in `tests/expected/`. `tests/Sample Run.md` is the result of one review of these samples. Run `make -C ~/.claude/skills/writing-review test` to check the word check against its approved output.
+`tests/samples/` holds AI-written texts; `tests/expected/` lists what each must have flagged. `tests/Sample Run.md` is the result of one review of these samples. `make -C ~/.claude/skills/writing-review test` checks the word check against its approved output.

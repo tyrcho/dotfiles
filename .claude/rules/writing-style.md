@@ -13,7 +13,14 @@ Write for colleagues using simple words. Favor clarity and **being concise**. Wr
 
 Write for a reader who did not see this session: no session labels or draft codes (C3, B2), link the ticket instead of copying its dates or owner, no notes on why you wrote something.
 
-Before you publish a PR description, a vault note, a doc or an epic longer than about 10 lines, review your draft with the `writing-review` skill and apply its rewrites.
+### Four themes (Michel, 2026-12-17)
+
+- **Reader and context:** name the expected readers near the top (team, manager, leaders, people outside the team, AI agents). Spell out each acronym, and define or link each system or technology at its first use, unless the named reader knows it.
+- **Visible structure:** one topic per bullet or paragraph, details in sub-bullets, the reader's action first or on its own line.
+- **Evidence linked on the words:** link each claim to the thread, ticket, doc or query it comes from. Put the link on the words that make the claim, never on added words like "[#channel] [message]".
+- **Full sentences:** subject, verb, complement. No verbless fact lines.
+
+Before you publish a PR description, a vault note, a doc, an epic or a brief longer than about 10 lines, review your draft with the `writing-review` skill and apply its rewrites.
 
 Avoid duplicating information. Each paragraph or concept should appear only in one place. Reorganise and move text as needed.
 

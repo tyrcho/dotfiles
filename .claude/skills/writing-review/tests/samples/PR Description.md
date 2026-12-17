@@ -8,5 +8,3 @@ The report now rates costs every week instead of every two weeks. Each cloud tab
 ### Implementation
 - `render_tab.py`: adds the cost line. We simply reuse the existing widget link builder in order to keep one place for links.
 - `costs.py`: new, computes the two windows. This was needed because the old helper silently dropped the last day, which we found when the AWS numbers looked off on Tuesday.
-
-Open question: should the threshold be per team?
