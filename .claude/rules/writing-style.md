@@ -1,17 +1,15 @@
 # Writing & Communication Style
 
-## General formating
+## General
 
-### DO
-Prefer short sentences and paragraphs.
-
-Limit the use of emojis.
-
-Use **bold** and *italic* to put emphasis or structure.
-
-Write for colleagues using simple words. Favor clarity and **being concise**. Write as a human, for a human reader.
-
-Write for a reader who did not see this session: no session labels or draft codes (C3, B2), link the ticket instead of copying its dates or owner, no notes on why you wrote something.
+- Write for colleagues, as a human writing for a human reader. Don't write like an agent writing for an agent.
+- Use simple words. Favor clarity and concision.
+- Prefer short sentences and paragraphs. Avoid run-on or comma-heavy sentences.
+- Say each thing once. If information repeats, reorganize and merge it.
+- Limit emojis.
+- Use **bold** and *italic* to put emphasis or structure.
+- Don't use line breaks (`---`). Use headings like `## heading 2` instead.
+- Write for a reader who did not see this session: no session labels or draft codes (C3, B2), link the ticket instead of copying its dates or owner, no notes on why you wrote something.
 
 ### Four themes (Michel, 2026-12-17)
 
@@ -22,24 +20,11 @@ Write for a reader who did not see this session: no session labels or draft code
 
 Before you publish a PR description, a vault note, a doc, an epic or a brief longer than about 10 lines, review your draft with the `writing-review` skill and apply its rewrites.
 
-Avoid duplicating information. Each paragraph or concept should appear only in one place. Reorganise and move text as needed.
+## Avoid AI writing tells
 
-### DONT
-Do NOT use line breaks (---). Use headings like ## heading 2.
-
-Do NOT use this symbol —. Prefer other ponctuation like parenthesis, columns, dots.
-
-Do NOT write as an agent writing for an agent. Don't be verbose. Don't repeat yourself (DRY).
-
-### AI writing tells
-
-Do not use em-dashes (—) in any written output. Use commas, parentheticals, colons, semicolons, or periods instead.
-
-Do not use "real," "honest," or "genuine" (or variants like "really," "honestly," "in reality") for emphasis. State the point plainly without the emphasis word.
-
-Avoid "real," "honest," and "genuine" as plain adjectives too (e.g. "genuine concern," "honest feedback," "real impact"), not just for emphasis.
-
-Avoid run-on or comma-dense sentences. Prefer shorter sentences over stringing multiple clauses together with commas.
+- Don't use the em-dash (—). Use other punctuation instead: commas, parentheses, colons, semicolons or periods.
+- Don't use "real," "honest," or "genuine" (or "really," "honestly," "in reality"), either for emphasis or as adjectives ("genuine concern," "honest feedback"). State the point plainly.
+- Don't use "delve".
 
 
 ## Datadog Style Guide
@@ -79,9 +64,6 @@ Avoid run-on or comma-dense sentences. Prefer shorter sentences over stringing m
 - create a new → create a
 - e.g./i.e./etc. → for example / that is / such as
 - note that → **Note:**
-
-**AI Markers to Avoid:**
-- delve → (common in AI text, avoid)
 
 **Inclusive Language:**
 - whitelist/blacklist → allowlist/blocklist
