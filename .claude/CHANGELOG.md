@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-22
+
+- `rules/tools/Datadog Workspace.md`: new "Commits" rule. The workspace SessionStart hook still points to the `create-and-push-commit` skill, which Datadog removed from the `workspaces` plugin on 2026-11-18, so sessions reported commits as unsigned. Plain `git commit` is signed natively by the workspace git config and GitHub verifies it; the rule says to ignore the stale hook and add the `Environment: Datadog workspace` trailer
+
 ## 2026-12-21
 
 - `rules/writing-style.md`: tidied after Igor's version. "General" is now one rule per bullet; the em-dash, "real/honest/genuine" and "delve" rules each appear once, in a new "Avoid AI writing tells" section (dropped "AI Markers to Avoid" from the word list); fixed typos ("formatting", "punctuation", "colons")
