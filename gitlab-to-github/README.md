@@ -93,6 +93,21 @@ Try a single project before running a whole group.
 - **Replication stops when the token expires.** GitLab tokens must have an expiry date. To rotate it, export the new
   `GITLAB_MIRROR_TOKEN` and run the script again for each project, which refreshes the secret.
 
+## GitLab pipeline status on GitHub pull requests
+
+GitLab pipelines can publish their own result as a "GitLab CI" status on the GitHub commit:
+
+1. Remove `-o ci.skip` from the workflow, so that replicated pushes start pipelines. Check first what the default
+   branch's pipeline does, since it may deploy.
+2. Copy [`github-status.gitlab-ci.yml`](github-status.gitlab-ci.yml) into the project's `.gitlab-ci.yml` and set
+   `GITHUB_REPO` and the stage.
+3. Create a GitHub [fine-grained token](https://github.com/settings/personal-access-tokens/new) for the repo with the
+   "Commit statuses: write" permission only.
+4. Store it in GitLab as the CI/CD variable `GITHUB_STATUS_TOKEN`, masked but **not** protected: GitLab hides protected
+   variables from ordinary branches.
+
+GitLab posts the status, rather than a GitHub job waiting for the pipeline, so it uses no Actions minutes.
+
 ## Git LFS
 
 Projects that use Git LFS are supported:
