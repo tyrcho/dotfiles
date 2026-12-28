@@ -1,0 +1,5 @@
+== tests/samples/Note.md
+== tests/samples/PR Description.md
+L6 W — -> em-dash: use a colon, comma, parenthesis or period
+L9 W simply -> intensifier: delete it
+L9 W in order to -> wordy phrase: see writing-style.md

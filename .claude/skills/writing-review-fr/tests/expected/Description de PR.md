@@ -1,0 +1,7 @@
+- T1 : pas de ligne de lecteurs.
+- T1 : « Chaque page suit la présentation convenue au deuxième essai. »
+- T2, W : « Le calcul compare les 7 derniers jours aux 4 semaines d'avant, signale une baisse [...] — cela remplace l'ancienne ligne. »
+- T1, T4 : « Il gère aussi le cEDH. » (cEDH sans définition ; « Il » : le rapport ou le calcul ?)
+- T5 : « Les taux sont calculés par le serveur. »
+- W : « Nous reprenons simplement la fonction qui crée les liens afin de garder un seul endroit pour eux. »
+- B : « L'ancienne fonction oubliait le dernier jour, ce que nous avons vu mardi quand les chiffres semblaient faux. »

@@ -1,0 +1,6 @@
+== tests/samples/Description de PR.md
+L6 W — -> tiret cadratin : mettre deux-points, une virgule, des parenthèses ou un point
+L6 W sont calculés par -> forme passive : prendre comme sujet celui qui agit
+L9 W simplement -> intensif : le supprimer
+L9 W afin de -> formule lourde : voir la liste de SKILL.md
+== tests/samples/Page d'accueil.md
