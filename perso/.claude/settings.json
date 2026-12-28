@@ -1,0 +1,11 @@
+{
+  "enabledPlugins": {
+    "claude-opus-4-5-migration@claude-code-plugins": false,
+    "commit-commands@claude-code-plugins": true,
+    "context7@claude-plugins-official": true,
+    "gopls-lsp@claude-plugins-official": false,
+    "pyright-lsp@claude-plugins-official": false,
+    "security-guidance@claude-code-plugins": true,
+    "typescript-lsp@claude-plugins-official": false
+  }
+}

@@ -1,0 +1,51 @@
+# Copy into the .gitlab-ci.yml of a replicated project, then set GITHUB_REPO and the first stage.
+#
+# Shows this pipeline as a "GitLab CI" status on the GitHub commit, so on its pull request too.
+# GITHUB_STATUS_TOKEN: GitHub fine-grained token with "Commit statuses: write", stored as a masked,
+# unprotected CI/CD variable. Without it these jobs don't run. They never fail the pipeline.
+.github-status:
+  image:
+    name: curlimages/curl:8.19.0
+    entrypoint: ['']
+  variables:
+    GIT_STRATEGY: none
+    GITHUB_REPO: my-user-or-org/my-repo
+  cache: []
+  dependencies: []
+  allow_failure: true
+  interruptible: true
+  script:
+    - |
+      curl --fail-with-body --silent --show-error --retry 3 --output /dev/null \
+        --header "Authorization: Bearer $GITHUB_STATUS_TOKEN" \
+        --header "Accept: application/vnd.github+json" \
+        --data "{\"context\":\"GitLab CI\",\"state\":\"$STATE\",\"description\":\"$DESCRIPTION\",\"target_url\":\"$CI_PIPELINE_URL\"}" \
+        "https://api.github.com/repos/$GITHUB_REPO/statuses/$CI_COMMIT_SHA"
+
+github-running:
+  extends: .github-status
+  stage: test # the first stage of the project
+  variables:
+    STATE: pending
+    DESCRIPTION: Pipeline running
+  rules:
+    - if: '$GITHUB_STATUS_TOKEN && $CI_COMMIT_BRANCH && $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH'
+
+github-passed:
+  extends: .github-status
+  stage: .post
+  variables:
+    STATE: success
+    DESCRIPTION: Pipeline passed
+  rules:
+    - if: '$GITHUB_STATUS_TOKEN && $CI_COMMIT_BRANCH && $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH'
+
+github-failed:
+  extends: .github-status
+  stage: .post
+  variables:
+    STATE: failure
+    DESCRIPTION: Pipeline failed
+  rules:
+    - if: '$GITHUB_STATUS_TOKEN && $CI_COMMIT_BRANCH && $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH'
+      when: on_failure

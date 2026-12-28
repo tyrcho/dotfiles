@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>NSStatusItem Preferred Position Item-0</key>
+	<real>422.0</real>
+	<key>NSWindow Frame NSFontPanel</key>
+	<string>714 52 478 281 0 0 1512 949 </string>
+	<key>NSWindow Frame NSSpellCheckerSpellingPanel</key>
+	<string>414 375 431 290 0 0 1512 949 </string>
+	<key>NSWindow Frame NSSpellCheckerSubstitutionsPanel2</key>
+	<string>2464 583 359 150 1512 133 1920 1050 </string>
+	<key>NSWindow Frame SUAutomaticUpdateAlert</key>
+	<string>448 573 616 180 0 0 1512 944 </string>
+	<key>NSWindow Frame SUStatusFrame</key>
+	<string>556 605 400 139 0 0 1512 949 </string>
+	<key>NSWindow Frame SUUpdateAlert</key>
+	<string>446 413 620 398 0 0 1512 949 </string>
+	<key>NSWindow Frame SUUpdateAlert2</key>
+	<string>473 410 565 402 0 0 1512 949 </string>
+	<key>NSWindow Frame SettingsWindow</key>
+	<string>293 284 933 570 0 0 1512 949 </string>
+	<key>SUAutomaticallyUpdate</key>
+	<true/>
+	<key>SUEnableAutomaticChecks</key>
+	<true/>
+	<key>SUHasLaunchedBefore</key>
+	<true/>
+	<key>SULastCheckTime</key>
+	<date>2026-11-03T08:37:47Z</date>
+	<key>SUUpdateGroupIdentifier</key>
+	<integer>391849545</integer>
+	<key>SUUpdateRelaunchingMarker</key>
+	<true/>
+	<key>appearanceSize</key>
+	<string>1</string>
+	<key>crashPolicy</key>
+	<string>2</string>
+	<key>cursorFollowFocus</key>
+	<integer>0</integer>
+	<key>cursorFollowFocusEnabled</key>
+	<string>false</string>
+	<key>exceptions</key>
+	<string>[{"ignore":"0","bundleIdentifier":"com.McAfee.McAfeeSafariHost","hide":"1"},{"bundleIdentifier":"com.apple.finder","hide":"2","ignore":"0"},{"hide":"0","ignore":"2","bundleIdentifier":"com.microsoft.rdc.macos"},{"hide":"0","bundleIdentifier":"com.teamviewer.TeamViewer","ignore":"2"},{"hide":"0","ignore":"2","bundleIdentifier":"org.virtualbox.app.VirtualBoxVM"},{"bundleIdentifier":"com.parallels.","hide":"0","ignore":"2"},{"hide":"0","bundleIdentifier":"com.citrix.XenAppViewer","ignore":"2"},{"hide":"0","bundleIdentifier":"com.citrix.receiver.icaviewer.mac","ignore":"2"},{"bundleIdentifier":"com.nicesoftware.dcvviewer","hide":"0","ignore":"2"},{"bundleIdentifier":"com.vmware.fusion","ignore":"2","hide":"0"},{"bundleIdentifier":"com.apple.ScreenSharing","hide":"0","ignore":"2"},{"bundleIdentifier":"com.utmapp.UTM","ignore":"2","hide":"0"}]</string>
+	<key>hideThumbnails</key>
+	<string>false</string>
+	<key>hideWindowlessApps</key>
+	<string>true</string>
+	<key>holdShortcut</key>
+	<dict>
+		<key>secureData</key>
+		<data>
+		YnBsaXN0MDDUAQIDBAUGBwpYJHZlcnNpb25ZJGFyY2hpdmVyVCR0b3BYJG9i
+		amVjdHMSAAGGoF8QD05TS2V5ZWRBcmNoaXZlctEICVRyb290gAGlCwwZGhtV
+		JG51bGzWDQ4PEBESExQVFBcUXW1vZGlmaWVyRmxhZ3NfEBtjaGFyYWN0ZXJz
+		SWdub3JpbmdNb2RpZmllcnNWJGNsYXNzWmNoYXJhY3RlcnNXa2V5Q29kZVd2
+		ZXJzaW9ugAOAAIAEgACAAoAAEf//EgAQAADSHB0eH1okY2xhc3NuYW1lWCRj
+		bGFzc2VzWlNSU2hvcnRjdXSiHiBYTlNPYmplY3QIERokKTI3SUxRU1lfbHqY
+		n6qyury+wMLExsnO097n8vUAAAAAAAABAQAAAAAAAAAhAAAAAAAAAAAAAAAA
+		AAAA/g==
+		</data>
+		<key>string</key>
+		<string>⌘</string>
+	</dict>
+	<key>mouseHoverEnabled</key>
+	<string>true</string>
+	<key>preferencesVersion</key>
+	<string>11.8.0</string>
+	<key>previewFocusedWindow</key>
+	<string>true</string>
+	<key>rowsCount</key>
+	<string>4</string>
+	<key>settingsWindowShownOnFirstLaunch</key>
+	<string>true</string>
+	<key>shortcutCount</key>
+	<string>3</string>
+	<key>showOnScreen</key>
+	<string>1</string>
+	<key>showWindowlessApps</key>
+	<string>1</string>
+	<key>showWindowlessApps10</key>
+	<string>1</string>
+	<key>showWindowlessApps2</key>
+	<integer>1</integer>
+	<key>showWindowlessApps3</key>
+	<integer>1</integer>
+	<key>titleTruncation</key>
+	<string>2</string>
+	<key>updatePolicy</key>
+	<string>2</string>
+	<key>windowMaxWidthInRow</key>
+	<string>30</string>
+</dict>
+</plist>
