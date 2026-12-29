@@ -16,6 +16,8 @@
 #     write into them. They load ~/.config/zsh/*.zsh, ~/.config/git/config (git
 #     reads it by itself) and ~/.ssh/config.d/*.conf.
 #   ~/.claude/settings.json is merged from the .claude/settings.json of every layer.
+#   A layer's local-files lists paths that this machine keeps as local files, one
+#     per line: no layer links them. Its post-install.sh can make them load the shared ones.
 #   A layer's post-install.sh runs at the end.
 set -euo pipefail
 
@@ -35,6 +37,7 @@ main() {
   select_layers
   echo "Layers: ${LAYERS[*]}"
   list_links >"$WORK/links"
+  skip_local_files
   check_conflicts
   remove_dead_links
   while IFS=$'\t' read -r rel src; do link "$src" "$rel"; done <"$WORK/links"
@@ -96,6 +99,17 @@ list_links() {
       esac
     done
   done
+}
+
+skip_local_files() {
+  local layer
+  for layer in "${LAYERS[@]}"; do
+    [ ! -f "$layer/local-files" ] || cat "$layer/local-files"
+  done >"$WORK/local"
+  awk -F'\t' -v list="$WORK/local" '
+    BEGIN { while ((getline path < list) > 0) skip[path] = 1 }
+    !($1 in skip)' "$WORK/links" >"$WORK/kept"
+  mv "$WORK/kept" "$WORK/links"
 }
 
 check_conflicts() {

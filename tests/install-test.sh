@@ -13,6 +13,7 @@ main() {
   dry_run_writes_nothing
   old_layout
   overlay
+  local_files
   conflict
   home_checkout_refused
   echo "all tests passed"
@@ -89,7 +90,18 @@ overlay() {
   check "no perso layer" test ! -e "$HOME/.config/zsh/50-obsidian.zsh"
 }
 
+local_files() {
+  new_home local
+  mkdir -p "$HOME/work/common"
+  echo .tmux.conf >"$HOME/work/common/local-files"
+  echo mine >"$HOME/.tmux.conf"
+  install --overlay "$HOME/work"
+  check "listed file stays local" equal "$(cat "$HOME/.tmux.conf")" "mine"
+  check "other files still linked" test -L "$HOME/.vimrc"
+}
+
 conflict() {
+  export HOME="$TMP/work"
   echo x >"$HOME/work/common/.vimrc"
   if "$HOME/dotfiles/install.sh" --overlay "$HOME/work" >"$TMP/log" 2>&1; then fail "conflict accepted"; fi
   check "conflict named" grep -q '^\.vimrc$' "$TMP/log"

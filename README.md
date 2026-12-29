@@ -31,6 +31,7 @@ Each layer mirrors the home folder: `common/.vimrc` is linked to `~/.vimrc`.
 The work repo uses the same layout (`common/`, `macos/`, `linux/`). Layers combine this way:
 
 - **Links:** file by file, except the Neovim config and each skill, which are linked as folders. Two layers that give the same file are an error.
+- **Local files:** a layer's `local-files` lists paths, one per line, that stay local on that machine because other tools write into them. Its `post-install.sh` can make them load the shared version.
 - **zsh:** `~/.zshrc` stays local and loads `~/.config/zsh/*.zsh` in name order. A file named `05-*.zsh` can set `extra_plugins` for oh-my-zsh.
 - **git:** shared settings are in `~/.config/git/config`. `~/.gitconfig` stays local, holds the email, and wins.
 - **ssh:** `~/.ssh/config` stays local and includes `~/.ssh/config.d/*.conf`.
