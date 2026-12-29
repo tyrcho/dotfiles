@@ -8,7 +8,7 @@ The config is split into two repos:
 ## Usage
 
 ```bash
-git clone -b main https://github.com/tyrcho/dotfiles ~/dotfiles
+git clone https://github.com/tyrcho/dotfiles ~/dotfiles
 ~/dotfiles/install.sh --dry-run perso                 # preview
 ~/dotfiles/install.sh perso                           # personal machine
 ~/dotfiles/install.sh --overlay ~/dotfiles-work       # work machine
@@ -26,13 +26,11 @@ The script needs `jq`. It is safe to run again. Run it after adding or moving a 
 
 ### Branches
 
-| Branch | Intent |
-| --- | --- |
-| `main` | The live config. Every machine follows it. |
-| `personal-laptop` | Archive of the personal laptop's setup before the layers. Nothing new goes there. Delete it once that laptop runs `main` and nothing in it is missing from `main`. |
-| `master` | Archive of the first dotfiles, from 2017 to 2020, where the home folder was the git checkout. It also holds the first version of `gitlab-to-github`, which now lives in `tools/`. GitHub still opens this branch by default, so clone with `-b main`. |
+`main` is the only permanent branch. It is the live config, and every machine follows it.
 
 Any other branch is a change in progress and has an open PR.
+
+The tag `archive/master-2026-12-29` keeps the first dotfiles, from 2017 to 2020, where the home folder was the git checkout.
 
 ### Folders
 
@@ -42,7 +40,7 @@ A layer is a folder that mirrors the home folder: `common/.vimrc` is linked to `
 | --- | --- |
 | `common/` | Layer for every machine: zsh, git, tmux, Vim, Neovim, and the rules, skills and hooks of the coding agents |
 | `macos/` | Layer for every Mac. It also holds the Brewfile, the VS Code extension list and the iTerm2 and AltTab preferences, which are imported by hand |
-| `perso/` | Layer for personal machines only, installed with `install.sh perso` |
+| `perso/` | Layer for personal machines only, installed with `install.sh perso`. It also holds the `review` skill, since work machines get theirs from a team plugin |
 | `docs/` | Setup steps for a new Mac |
 | `scripts/` | Helpers for this repo: the check for private content, and the merge rules for the Claude Code settings |
 | `tests/` | Tests of the installer |
