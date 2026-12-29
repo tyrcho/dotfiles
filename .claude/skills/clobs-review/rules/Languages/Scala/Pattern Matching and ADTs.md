@@ -54,6 +54,38 @@ case class User(id: Int, name: String)
 case class Config(var host: String, var port: Int)
 ```
 
+### Name fields with a case class; no `._1`
+
+Flag every positional tuple accessor (`._1`, `._2`, ...). The reader has to look up what each position holds, and swapping two fields of the same type still compiles. Ask for a case class whose fields name the properties, and propose those names in the finding.
+
+Flag the cause as well as the accessor: a method that returns a tuple, or a collection or field that stores tuples, should use a case class instead.
+
+```scala
+// ❌ What are _1 and _2?
+def bestPlayer(scores: List[(String, Int)]): (String, Int) =
+  scores.maxBy(_._2)
+
+println(bestPlayer(scores)._1)
+
+// ✅ Every property has a name
+case class PlayerScore(player: String, points: Int)
+
+def bestPlayer(scores: List[PlayerScore]): PlayerScore =
+  scores.maxBy(_.points)
+
+println(bestPlayer(scores).player)
+```
+
+Some standard library calls return pairs (`Map` entries, `zipWithIndex`, `partition`). Destructure those on the spot with meaningful names, and do not pass the tuple any further:
+
+```scala
+// ❌ Positional access to a Map entry
+stock.filter(_._2 > 0).map(_._1)
+
+// ✅ Names given where the pair appears
+stock.collect { case (product, quantity) if quantity > 0 => product }
+```
+
 ### Destructure in patterns; avoid `asInstanceOf`
 
 Pattern matching can destructure directly — there is no reason to match a type, then cast.
@@ -113,9 +145,10 @@ case dog @ Dog(name) => process(dog)
 
 1. **`sealed` on every ADT base** — enables compiler exhaustiveness checks.
 2. **`case class` for data** — structural equality and pattern matching for free; fields `val` by default.
-3. **Destructure in patterns**, not with `isInstanceOf`/`asInstanceOf`.
-4. **No `case _ =>`** in matches over sealed types unless explicitly documented.
-5. **`@` binding** when you need both the whole value and a destructured part.
+3. **No `._1`, `._2`** — a case class names the properties; destructure standard library pairs on the spot.
+4. **Destructure in patterns**, not with `isInstanceOf`/`asInstanceOf`.
+5. **No `case _ =>`** in matches over sealed types unless explicitly documented.
+6. **`@` binding** when you need both the whole value and a destructured part.
 
 **References:**
 - [Scala Documentation — Pattern Matching](https://docs.scala-lang.org/tour/pattern-matching.html)
