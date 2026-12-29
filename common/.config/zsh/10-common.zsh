@@ -178,7 +178,9 @@ command -v lsd >/dev/null && alias lt='ls --tree'
 
 [ -f ~/z.sh ] && source ~/z.sh
 [ -f ~/F-Sy-H/F-Sy-H.plugin.zsh ] && source ~/F-Sy-H/F-Sy-H.plugin.zsh
-[ -f ~/.config/fzf-git/fzf-git.sh ] && source ~/.config/fzf-git/fzf-git.sh # https://github.com/junegunn/fzf-git.sh
+# https://github.com/junegunn/fzf-git.sh. In a function without arguments: the script exits when it sees any,
+# which would end `zsh -ic '"$0" "$@"' command args`.
+command -v fzf >/dev/null && [ -f ~/.config/fzf-git/fzf-git.sh ] && () { source ~/.config/fzf-git/fzf-git.sh }
 
 export SDKMAN_DIR="$HOME/.sdkman"
 [[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
