@@ -38,6 +38,10 @@ fresh_home() {
   check "git writes stay local" git -C "$HOME" grep --no-index -q me@example.com -- .gitconfig
   check "zsh loads the layers" equal "$(zsh -c 'source ~/.zshrc 2>/dev/null; whence -w obsidian')" "obsidian: function"
   check "no error in zsh startup" equal "$(zsh -c 'source ~/.zshrc' 2>&1)" ""
+  mkdir -p "$TMP/bin" && printf '#!/bin/sh\n' >"$TMP/bin/fzf" && chmod +x "$TMP/bin/fzf"
+  # shellcheck disable=SC2016 # expanded by zsh, not here
+  check "shell started with arguments runs its command" equal \
+    "$(PATH="$TMP/bin:$PATH" zsh -ic '"$0" "$@"' echo a b 2>/dev/null </dev/null)" "a b"
   check "ssh includes the layer" equal "$(head -1 "$HOME/.ssh/config")" "Include ~/.ssh/config.d/*.conf"
   check "ssh layer linked" test -e "$HOME/.ssh/config.d/perso.conf"
 }
