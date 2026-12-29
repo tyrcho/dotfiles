@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29
+
+- `migration/Workspace Setup.md`: new step to install `rsync`, which the workspace image lacks and dd-source generators need
+
 ## 2026-12-22
 
 - `rules/tools/Datadog Workspace.md`: new "Commits" rule. The workspace SessionStart hook still points to the `create-and-push-commit` skill, which Datadog removed from the `workspaces` plugin on 2026-11-18, so sessions reported commits as unsigned. Plain `git commit` is signed natively by the workspace git config and GitHub verifies it; the rule says to ignore the stale hook and add the `Environment: Datadog workspace` trailer
