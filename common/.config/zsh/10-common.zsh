@@ -156,7 +156,14 @@ command -v direnv >/dev/null && eval "$(direnv hook zsh)"
 export GOPATH="$HOME/go"
 export PATH="$GOPATH/bin:$HOME/.local/bin:$PATH"
 
-[ -f "$ZSH/oh-my-zsh.sh" ] && source "$ZSH/oh-my-zsh.sh"
+if [ -f "$ZSH/oh-my-zsh.sh" ]; then
+  # Leave out plugins that are not installed on this machine: oh-my-zsh warns about each in every shell.
+  for p in $plugins; do
+    [[ -d $ZSH/plugins/$p || -d ${ZSH_CUSTOM:-$ZSH/custom}/plugins/$p ]] || plugins=(${plugins:#$p})
+  done
+  unset p
+  source "$ZSH/oh-my-zsh.sh"
+fi
 
 command -v nvim >/dev/null && alias vi="nvim" vim="nvim"
 command -v lsd >/dev/null && alias ls='lsd'
