@@ -7,7 +7,7 @@ This tool creates and configures GitHub repos and their GitLab replicas with Ter
 ### Set up a machine
 
 1. Install `gh`, `jq` and Terraform 1.11 or later, then run `gh auth login`.
-2. Copy the example list, then edit it:
+2. Copy the example list, then edit it. Set `github_owner` to your GitHub login:
 
    ```bash
    mkdir -p ~/.config/repos
@@ -38,7 +38,7 @@ make apply
 make secrets   # after a new project or a new GITLAB_MIRROR_TOKEN
 ```
 
-The first run creates `.terraform.lock.hcl`, which pins the providers. Commit it.
+`.terraform.lock.hcl` pins the providers. To update them, run `terraform init -upgrade`, then commit the file.
 
 ### Project options
 
@@ -57,11 +57,12 @@ Importing a repo also applies the settings of `main.tf` to it, so read the plan 
 
 ### Test
 
-`make test` uses fake providers, so it needs no account.
+`make test` uses fake providers and a fake `gh`, so it needs no account.
 
 ## Implementation details / Architecture
 
 - **GitHub is the source, GitLab is a replica** that runs the pipelines and serves the site. Both are private, but the Pages site is public. The replication workflow belongs to each project: this tool gives it only its token.
+- **The tool stops if `gh` uses another account than `github_owner`**, so a machine with a work and a personal login never changes the wrong one.
 - **The list of projects stays out of this repo**, which is public.
 - **The state is in `~/.local/state/repos/`**, on one machine only. It holds no token. If it is lost, set `import_github` and `import_gitlab` for each project and apply again.
 - **`gh` stores the replication token, not Terraform**, because [the GitHub provider writes secrets to the state in clear text](https://github.com/integrations/terraform-provider-github/blob/v6.13.0/docs/resources/actions_secret.md). The GitLab variable uses a write-only argument, which stays out of the state.

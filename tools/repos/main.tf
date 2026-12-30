@@ -20,7 +20,8 @@ terraform {
 }
 
 variable "github_owner" {
-  type = string
+  description = "GitHub account that owns the repos. repos.sh stops if gh uses another one."
+  type        = string
 }
 
 variable "github_status_token" {

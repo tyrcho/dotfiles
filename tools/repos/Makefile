@@ -18,6 +18,7 @@ test: ## Check the format, validate and run the tests, without any account
 	terraform init -backend=false -input=false
 	terraform validate
 	terraform test
+	tests/owner-test.sh
 
 fmt: ## Format the Terraform files
 	terraform fmt -recursive

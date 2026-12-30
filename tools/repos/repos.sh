@@ -20,11 +20,10 @@ main() {
 
 run_terraform() {
   local status_token
-  [[ -f "$PROJECTS" ]] || die "missing $PROJECTS: copy projects.example.tfvars there"
+  checked_owner >/dev/null
   GITLAB_TOKEN="$(token GITLAB_TOKEN)"
   GITHUB_TOKEN="$(gh auth token)"
-  TF_VAR_github_owner="$(gh api user --jq .login)"
-  export GITLAB_TOKEN GITHUB_TOKEN TF_VAR_github_owner
+  export GITLAB_TOKEN GITHUB_TOKEN
   status_token="$(read_token GITHUB_STATUS_TOKEN)"
   [[ -z "$status_token" ]] || export TF_VAR_github_status_token="$status_token"
   init
@@ -34,13 +33,24 @@ run_terraform() {
 # Terraform doesn't do this because the GitHub provider would write the token to the state in clear text.
 store_secrets() {
   local mirror_token owner names name
+  owner="$(checked_owner)"
   mirror_token="$(token GITLAB_MIRROR_TOKEN)"
-  owner="$(gh api user --jq .login)"
   init
   names="$(terraform output -json projects | jq -r '.[]')"
   for name in $names; do
     printf '%s' "$mirror_token" | gh secret set GITLAB_TOKEN --repo "$owner/$name"
   done
+}
+
+# Prints github_owner from the projects file. Stops if gh uses another account, for example the work one.
+checked_owner() {
+  local owner login
+  [[ -f "$PROJECTS" ]] || die "missing $PROJECTS: copy projects.example.tfvars there"
+  owner="$(sed -nE 's/^[[:space:]]*github_owner[[:space:]]*=[[:space:]]*"([^"]+)".*/\1/p' "$PROJECTS")"
+  [[ -n "$owner" ]] || die "missing github_owner in $PROJECTS"
+  login="$(gh api user --jq .login)"
+  [[ "$login" == "$owner" ]] || die "gh uses the account $login, not $owner: run gh auth switch --user $owner"
+  printf '%s' "$owner"
 }
 
 init() {

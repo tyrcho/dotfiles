@@ -1,4 +1,6 @@
 # Copy to ~/.config/repos/projects.tfvars, which stays private.
+github_owner = "me" # your GitHub login: repos.sh stops if gh uses another account
+
 projects = {
   my-app = {
     description   = "What it does"
