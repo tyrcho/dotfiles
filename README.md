@@ -44,7 +44,7 @@ A layer is a folder that mirrors the home folder: `common/.vimrc` is linked to `
 | `docs/` | Setup steps for a new Mac |
 | `scripts/` | Helpers for this repo: the check for private content, and the merge rules for the Claude Code settings |
 | `tests/` | Tests of the installer |
-| `tools/` | Standalone tools that are not config. [`gitlab-to-github`](tools/gitlab-to-github/README.md) copies GitLab repos to GitHub. [`repos`](tools/repos/repos.sh) creates and configures GitHub repos and their GitLab replicas with Terraform |
+| `tools/` | Standalone tools that are not config. [`gitlab-to-github`](tools/gitlab-to-github/README.md) copies GitLab repos to GitHub. [`repos`](tools/repos/README.md) creates and configures GitHub repos and their GitLab replicas with Terraform |
 | `.github/` | The workflow that runs the checks on each PR |
 
 ### How layers combine

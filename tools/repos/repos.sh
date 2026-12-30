@@ -1,24 +1,9 @@
 #!/usr/bin/env bash
-# Creates and configures GitHub repos and their GitLab replicas with Terraform.
+# Creates and configures GitHub repos and their GitLab replicas with Terraform. See README.md for the setup.
 #
 # Usage: ./repos.sh plan | apply | secrets
 #
-#   plan      Show what would change.
-#   apply     Change it, after you confirm.
-#   secrets   Store the GITLAB_TOKEN secret in each GitHub repo. Run it after the first apply and after a token change.
-#             Terraform doesn't do it because the GitHub provider would write the token to the state in clear text.
-#
-# Needs terraform 1.11 or later, gh (logged in) and jq.
-#
-# List the projects in ~/.config/repos/projects.tfvars (see projects.example.tfvars). The state is in
-# ~/.local/state/repos/, outside this public repo, and holds no token. If it is lost, set import_github and
-# import_gitlab for each project and apply again.
-#
-# Tokens come from the environment, or from the macOS keychain. Store each one once (the value is prompted, not echoed):
-#   security add-generic-password -U -a "$USER" -s GITLAB_TOKEN -w          # GitLab, scope api: used by Terraform only
-#   security add-generic-password -U -a "$USER" -s GITLAB_MIRROR_TOKEN -w   # GitLab, scope write_repository: the secret
-#   security add-generic-password -U -a "$USER" -s GITHUB_STATUS_TOKEN -w   # GitHub, "Commit statuses: write": optional
-# GitHub itself uses your gh login.
+# Tokens come from the environment, or from the macOS keychain. GitHub itself uses your gh login.
 set -euo pipefail
 
 readonly PROJECTS="${REPOS_PROJECTS:-$HOME/.config/repos/projects.tfvars}"
@@ -46,6 +31,7 @@ run_terraform() {
   terraform "$1" -var-file="$PROJECTS"
 }
 
+# Terraform doesn't do this because the GitHub provider would write the token to the state in clear text.
 store_secrets() {
   local mirror_token owner names name
   mirror_token="$(token GITLAB_MIRROR_TOKEN)"
@@ -66,7 +52,7 @@ init() {
 token() {
   local value
   value="$(read_token "$1")"
-  [[ -n "$value" ]] || die "missing $1: see the top of $0"
+  [[ -n "$value" ]] || die "missing $1: see README.md"
   printf '%s' "$value"
 }
 

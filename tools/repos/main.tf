@@ -1,4 +1,4 @@
-# Creates and configures GitHub repos and their GitLab replicas. Run it with ./repos.sh, which explains the setup.
+# Creates and configures GitHub repos and their GitLab replicas. See README.md.
 #
 # This repo is public, so the list of projects stays out of it: see projects.example.tfvars.
 
