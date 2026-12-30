@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Checks that repos.sh stops when gh uses another account than github_owner. gh and terraform are fake.
+# Checks the secret that repos.sh stores, and that it stops when gh uses another account than github_owner. gh and terraform are fake.
 set -euo pipefail
 REPOS="$(cd "$(dirname "$0")/.." && pwd -P)/repos.sh"
 TMP="$(mktemp -d)"
@@ -14,6 +14,7 @@ main() {
     accepts "$command" me
     refuses "$command" someone-else "gh uses the account someone-else"
   done
+  stores_the_mirror_token
   echo 'projects = {}' >"$REPOS_PROJECTS"
   refuses plan me "missing github_owner"
 }
@@ -41,6 +42,12 @@ accepts() {
   FAKE_LOGIN="$2" "$REPOS" "$1" >"$TMP/log" 2>&1 || fail "$1 refused the right account"
   [[ -s "$CALLS" ]] || fail "$1 did nothing"
   echo "ok: $1 accepts the right account"
+}
+
+stores_the_mirror_token() {
+  accepts secrets me
+  grep -qx "gh secret set GITLAB_MIRROR_TOKEN --repo me/my-app" "$CALLS" || fail "secrets used another name or repo"
+  echo "ok: secrets stores GITLAB_MIRROR_TOKEN"
 }
 
 refuses() {

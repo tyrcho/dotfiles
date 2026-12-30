@@ -38,7 +38,7 @@ store_secrets() {
   init
   names="$(terraform output -json projects | jq -r '.[]')"
   for name in $names; do
-    printf '%s' "$mirror_token" | gh secret set GITLAB_TOKEN --repo "$owner/$name"
+    printf '%s' "$mirror_token" | gh secret set GITLAB_MIRROR_TOKEN --repo "$owner/$name"
   done
 }
 

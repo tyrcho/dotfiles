@@ -13,6 +13,7 @@ variables {
   projects = {
     full = {
       description  = "Site with a domain"
+      gitlab_name  = "Full Site"
       pages_domain = "full.example.com"
       runner_ids   = [7]
       status_token = true
@@ -38,6 +39,11 @@ run "creates_private_repos_with_a_public_site" {
 
 run "options_apply_only_where_asked" {
   command = plan
+
+  assert {
+    condition     = gitlab_project.this["full"].name == "Full Site" && gitlab_project.this["full"].path == "full" && gitlab_project.this["bare"].name == "bare"
+    error_message = "gitlab_name changes the display name only, and defaults to the repo name"
+  }
 
   assert {
     condition     = keys(gitlab_pages_domain.this) == ["full"] && keys(gitlab_project_variable.github_status_token) == ["full"]

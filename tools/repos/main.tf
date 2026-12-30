@@ -37,6 +37,7 @@ variable "projects" {
     description    = string
     import_github  = optional(bool, false) # the GitHub repo already exists
     import_gitlab  = optional(string)      # path of the GitLab project, if it already exists
+    gitlab_name    = optional(string)      # display name on GitLab, if it differs from the repo name
     github_wiki    = optional(bool, false)
     pages_domain   = optional(string)
     runner_ids     = optional(set(number), []) # self-hosted runners to enable
@@ -86,7 +87,7 @@ import {
 resource "gitlab_project" "this" {
   for_each = var.projects
 
-  name                   = each.key
+  name                   = coalesce(each.value.gitlab_name, each.key)
   path                   = each.key
   description            = each.value.description
   visibility_level       = "private"
@@ -131,7 +132,7 @@ resource "gitlab_pages_domain" "this" {
 # --- Outputs ---
 
 output "projects" {
-  description = "Projects whose GitHub repo needs the GITLAB_TOKEN secret, read by repos.sh."
+  description = "Projects whose GitHub repo needs the GITLAB_MIRROR_TOKEN secret, read by repos.sh."
   value       = sort(keys(var.projects))
 }
 

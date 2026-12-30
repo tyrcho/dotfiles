@@ -25,7 +25,7 @@ This tool creates and configures GitHub repos and their GitLab replicas with Ter
 | Token | Rights | Used for |
 | --- | --- | --- |
 | `GITLAB_TOKEN` | GitLab, scope `api` | Terraform only |
-| `GITLAB_MIRROR_TOKEN` | GitLab, scope `write_repository` | Stored in each GitHub repo as the secret `GITLAB_TOKEN`, for the workflow that replicates to GitLab |
+| `GITLAB_MIRROR_TOKEN` | GitLab, scope `write_repository`, plus `read_api` if a workflow reads pipelines | Stored in each GitHub repo as a secret with the same name, for the workflow that replicates to GitLab |
 | `GITHUB_STATUS_TOKEN` | GitHub fine-grained token, "Commit statuses: write" | Shows the GitLab pipeline result on pull requests, for projects with `status_token = true` |
 
 Create these tokens by hand: GitLab.com keeps [project access tokens](https://docs.gitlab.com/user/project/settings/project_access_tokens/) for paid plans. A variable set in the environment wins over the keychain, so other systems can use the tool too.
@@ -47,6 +47,7 @@ make secrets   # after a new project or a new GITLAB_MIRROR_TOKEN
 | `description` | Required. Shown on GitHub and GitLab |
 | `import_github = true` | The GitHub repo exists: manage it instead of creating it |
 | `import_gitlab = "me/my-app"` | The GitLab project exists: manage it instead of creating it |
+| `gitlab_name = "My App"` | Display name on GitLab. By default, the repo name |
 | `github_wiki = true` | Turns on the GitHub wiki |
 | `pages_domain = "my-app.example.com"` | Domain of the GitLab Pages site. `make apply` prints the DNS records to create by hand |
 | `runner_ids = [12345]` | Self-hosted GitLab runners to enable |

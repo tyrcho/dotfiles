@@ -10,7 +10,7 @@ plan: ## Show what would change on GitHub and GitLab
 apply: ## Make the changes, after you confirm
 	@./repos.sh apply
 
-secrets: ## Store the GITLAB_TOKEN secret in each GitHub repo
+secrets: ## Store the GITLAB_MIRROR_TOKEN secret in each GitHub repo
 	@./repos.sh secrets
 
 test: ## Check the format, validate and run the tests, without any account
@@ -18,7 +18,7 @@ test: ## Check the format, validate and run the tests, without any account
 	terraform init -backend=false -input=false
 	terraform validate
 	terraform test
-	tests/owner-test.sh
+	tests/repos-test.sh
 
 fmt: ## Format the Terraform files
 	terraform fmt -recursive
