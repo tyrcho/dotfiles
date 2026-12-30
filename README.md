@@ -56,5 +56,5 @@ The work repo has its own `common/`, `macos/` and `linux/` layers. All layers co
 - **zsh:** `~/.zshrc` stays local and loads `~/.config/zsh/*.zsh` in name order. A file named `05-*.zsh` can set `extra_plugins` for oh-my-zsh.
 - **git:** shared settings are in `~/.config/git/config`. `~/.gitconfig` stays local, holds the email, and wins.
 - **ssh:** `~/.ssh/config` stays local and includes `~/.ssh/config.d/*.conf`.
-- **Claude Code:** `~/.claude/settings.json` is merged from every layer. Change the layer files, since the next run replaces the merged file (after a backup). Rules of all layers sit together in `~/.claude/rules/`.
+- **Claude Code:** `~/.claude/settings.json` is merged from every layer. Change the layer files, since the next run replaces the merged file (after a backup). Rules of all layers sit together in `~/.claude/rules/`. Claude Code loads that folder by itself, so `CLAUDE.md` links to the rules as an index and never imports them with `@`. Codex reads the same file but sees only the links.
 - **Neovim:** a layer can give extra Python paths in `~/.config/nvim-local/pyright_paths.lua`.

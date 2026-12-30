@@ -1,5 +1,7 @@
 # Global Instructions
 
+Claude Code loads every file in `~/.claude/rules/` by itself. The links below are an index, relative to `~/.claude/`. An agent that does not load that folder opens the file it needs.
+
 (source : https://github.com/forrestchang/andrej-karpathy-skills)
 
 ## General Guidelines
@@ -10,10 +12,10 @@
 
 ## MCP & Integrations
 
-- @~/.claude/rules/tools/mcp-integrations.md
+- [mcp-integrations](rules/tools/mcp-integrations.md)
 
 ### Google Workspace MCP
-- @~/.claude/rules/tools/Google Workspace MCP.md
+- [Google Workspace MCP](rules/tools/Google%20Workspace%20MCP.md)
 
 ## Core Principles
 
@@ -25,39 +27,39 @@
 ## Code Quality
 
 ### Coding Style
-- @~/.claude/rules/code/coding-style.md
+- [coding-style](rules/code/coding-style.md)
 
 ### Software Architecture
-- @~/.claude/rules/code/Software Architecture.md
+- [Software Architecture](rules/code/Software%20Architecture.md)
 
 ### Claude Plugins
-- @~/.claude/rules/code/Claude Plugins.md
+- [Claude Plugins](rules/code/Claude%20Plugins.md)
 
 ## Tool Guidelines
 
 ### Git & GitHub
-- @~/.claude/rules/process/git-workflows.md
+- [git-workflows](rules/process/git-workflows.md)
 
 ### Development Tools
-- @~/.claude/rules/tools/dev-tools.md
+- [dev-tools](rules/tools/dev-tools.md)
 
 ### Worktree Isolation
-- @~/.claude/rules/tools/Worktree Isolation.md
+- [Worktree Isolation](rules/tools/Worktree%20Isolation.md)
 
 ### Development Process
-- @~/.claude/rules/process/dev-process.md
+- [dev-process](rules/process/dev-process.md)
 
 ### Approval / Snapshot Tests
-- @~/.claude/rules/process/Approval Tests.md
+- [Approval Tests](rules/process/Approval%20Tests.md)
 
 ### Proactive Improvement Suggestions
-- @~/.claude/rules/process/Proactive Improvement Suggestions.md
+- [Proactive Improvement Suggestions](rules/process/Proactive%20Improvement%20Suggestions.md)
 
 ## Writing & Communication
 
 ### Writing Style
-- @~/.claude/rules/writing-style.md
+- [writing-style](rules/writing-style.md)
 
 ## Visualization & Plotly
 
-- @~/.claude/rules/tools/visualization.md
+- [visualization](rules/tools/visualization.md)
