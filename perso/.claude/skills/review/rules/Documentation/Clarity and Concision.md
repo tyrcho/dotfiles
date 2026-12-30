@@ -3,7 +3,6 @@
 ## Words to Avoid
 
 > "Use 'agree, use, people, plan, simplify'. Avoid 'align, leverage, resource, strategy, streamline, utilize'."
-> — Alexis Lê-Quôc
 
 ### Core Concept
 
