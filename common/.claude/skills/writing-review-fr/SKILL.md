@@ -1,6 +1,6 @@
 ---
 name: writing-review-fr
-description: Relire un texte en français écrit par une IA (note Markdown, documentation, README, textes d'un site, description de PR, ticket, rapport) selon les thèmes d'écriture de Michel (lecteur et contexte, structure visible, preuves en lien, phrases complètes, voix active), puis signaler chaque phrase ou puce qu'il réécrirait, avec la raison et une proposition. À utiliser pour « relis les textes », « vérifie le style », « est-ce lisible », et de soi-même sur tout long texte en français avant de le publier. Pour un texte en anglais, utiliser writing-review.
+description: Relire un texte en français écrit par une IA (note Markdown, documentation, README, textes d'un site, description de PR, ticket, rapport) selon les thèmes d'écriture de Michel (lecteur et contexte, structure visible, preuves en lien, phrases complètes, voix active) et repérer les phrases trop comprimées, puis signaler chaque phrase ou puce qu'il réécrirait, avec la raison et une proposition. À utiliser pour « relis les textes », « vérifie le style », « est-ce lisible », et de soi-même sur tout long texte en français avant de le publier. Pour un texte en anglais, utiliser writing-review.
 allowed-tools: Bash, Read
 ---
 
@@ -20,7 +20,7 @@ allowed-tools: Bash, Read
    ```
    Le script appartient au skill anglais `writing-review`, dans le dossier voisin de celui-ci. Sans installation dans `~/.claude`, prendre le même script dans le clone des dotfiles.
 4. Lire le texte comme ce lecteur, qui n'a pas vu la session où l'IA l'a écrit. Appliquer les contrôles ci-dessous. [examples.md](examples.md) donne de mauvais et de bons exemples pour chacun : le lire avant la première relecture d'une session.
-5. Ne signaler que ce qui mérite une réécriture. Faire un bloc par phrase ou par puce, même avec plusieurs remarques. Quand une réécriture demande un fait absent du texte (le sens d'un sigle, le lien qui prouve une affirmation), écrire `<à compléter>` : ne jamais deviner.
+5. Ne signaler que ce qui mérite une réécriture. Faire un bloc par phrase ou par puce, même avec plusieurs remarques. Quand une réécriture demande un fait absent du texte (le sens d'un sigle, le lien qui prouve une affirmation), écrire `<à compléter>` : ne jamais deviner. Une réécriture peut être plus longue que l'original : ne jamais supprimer un mot de liaison pour gagner de la place.
 
 ## Contrôles
 
@@ -64,6 +64,18 @@ Le sujet de la phrase fait l'action. Signaler :
 
 Garder un participe qui décrit un état (« la partie est terminée ») et un verbe pronominal dont le sujet agit (« le joueur se défausse »).
 
+### C Phrases trop comprimées
+
+Les IA récentes mettent trop d'idées en peu de mots, ce qui rend un texte [difficile à comprendre](https://arxiv.org/html/2610.29162v1). L'étude porte sur l'anglais ; cette liste l'adapte au français. Chercher chaque défaut l'un après l'autre. Signaler :
+- **Noms empilés :** des noms collés sans préposition (« la politique cache session »), ou une chaîne de trois « de » ou plus (« la mise à jour de la liste des règles de calcul des taux »). Rétablir les prépositions, ou remplacer un nom par un verbe.
+- **Mot de liaison supprimé :** deux idées séparées par deux-points, une virgule ou une barre oblique, sans dire leur rapport (« Import en échec : carte double »). Écrire « parce que », « donc », « mais », « qui ».
+- **Nom transformé en verbe :** « calendariser », « ticketer ». Prendre le verbe courant.
+- **Objet qui agit comme une personne :** « la configuration veut un chemin », « la fonction avale l'erreur ». Dire ce que le lecteur doit faire, ou ce qui se passe. Garder les verbes habituels d'un logiciel (« lit », « renvoie », « affiche »).
+- **Mots liés trop éloignés :** une longue incise entre le sujet et son verbe, ou entre le verbe et son complément. Les rapprocher, ou couper la phrase.
+- **Association de mots inhabituelle :** deux mots rarement employés ensemble, ou une tournure copiée de l'anglais (« adresser un problème », « faire sens »). Prendre la formule courante (« traiter un problème », « avoir du sens »).
+
+Les titres, les étiquettes, les boutons et les cellules de tableau peuvent rester courts.
+
 ### B Récit de trop
 
 Une règle ou un fait suivi de l'histoire de sa découverte (« confirmé en direct le... », « nous l'avons vu quand... »). Garder la règle, couper l'histoire. Une courte raison qui aide le prochain lecteur reste.
@@ -101,7 +113,7 @@ La phrase contient deux faits ; des mots ajoutés portent le lien.
 → L'import ne gère pas les cartes doubles. [12 decks ont donc perdu une carte](...).
 ```
 
-Finir par une ligne : `N remarques (T1 : a, T2 : b, T3 : c, T4 : d, T5 : e, B : f, W : g)`, ou `Aucune remarque.`
+Finir par une ligne : `N remarques (T1 : a, T2 : b, T3 : c, T4 : d, T5 : e, C : f, B : g, W : h)`, ou `Aucune remarque.`
 
 ## Tests
 

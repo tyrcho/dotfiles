@@ -45,6 +45,24 @@ La première phrase vient du site de Michel : il l'a citée comme exemple de for
 - **Bon :** Le site propose trois nouveaux formats.
 - **Garder :** La partie est terminée.
 
+## C Phrases trop comprimées
+
+- **Mauvais :** Modifier la politique cache session utilisateur.
+- **Bon :** Modifier la règle qui garde en cache les sessions des utilisateurs.
+- **Mauvais :** La mise à jour de la liste des règles de calcul des taux est terminée.
+- **Bon :** La liste des règles qui servent à calculer les taux est à jour.
+- **Mauvais :** Import en échec : carte double, pas de nom au verso.
+- **Bon :** L'import échoue parce que la carte double n'a pas de nom au verso.
+- **Mauvais :** Calendariser la sortie.
+- **Bon :** Mettre la sortie dans le calendrier.
+- **Mauvais :** La configuration veut un chemin.
+- **Bon :** Indiquer un chemin dans la configuration.
+- **Mauvais :** L'import, quand un deck contient des cartes doubles et que le fichier vient du téléphone, s'arrête.
+- **Bon :** L'import s'arrête quand un deck contient des cartes doubles et que le fichier vient du téléphone.
+- **Mauvais :** Cette version adresse le problème des cartes doubles.
+- **Bon :** Cette version corrige le problème des cartes doubles.
+- **Garder :** La fonction renvoie une liste vide. (« Renvoyer » est le verbe habituel.)
+
 ## B Récit de trop
 
 - **Mauvais :** Le site enregistre la partie à chaque tour, ce que nous avons ajouté quand une partie a disparu mardi.
