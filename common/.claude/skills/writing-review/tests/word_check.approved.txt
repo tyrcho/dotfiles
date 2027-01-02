@@ -1,3 +1,4 @@
+== tests/samples/Compressed Note.md
 == tests/samples/Note.md
 == tests/samples/PR Description.md
 L6 W — -> em-dash: use a colon, comma, parenthesis or period

@@ -41,6 +41,24 @@ Bad and good examples for each check.
 - **Bad:** `NO MATCH` (exit 1): new card, go to item 3.
 - **Good:** `NO MATCH` (exit 1): the card is new, see *New card* below.
 
+## C Compressed wording
+
+- **Bad:** Change the user session cache policy.
+- **Good:** Change the policy for caching user sessions.
+- **Bad:** The deck the script reads first sets the format.
+- **Good:** The deck that the script reads first sets the format.
+- **Bad:** Calendar the release and footnote the limit.
+- **Good:** Put the release in the calendar and explain the limit in a footnote.
+- **Bad:** The config wants a path.
+- **Good:** You must set a path in the config.
+- **Bad:** `load_deck` swallows the error.
+- **Good:** `load_deck` catches the error and does not report it.
+- **Bad:** The importer, when a deck holds split cards and the file comes from the phone, stops.
+- **Good:** The importer stops when a deck holds split cards and the file comes from the phone.
+- **Bad:** Long pages exceed the reader-patience budget.
+- **Good:** Readers give up on long pages.
+- **Keep:** You need a pull request review. ("Pull request" counts as one noun.)
+
 ## B Backstory tail
 
 - **Bad:** Every link and wording rule is code, so two runs on the same data give the same page, and we found this when a wrong value came back twice.

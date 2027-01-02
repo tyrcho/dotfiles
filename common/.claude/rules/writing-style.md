@@ -5,6 +5,7 @@
 - Write for colleagues, as a human writing for a human reader. Don't write like an agent writing for an agent.
 - Use simple words. Favor clarity and concision.
 - Prefer short sentences and paragraphs. Avoid run-on or comma-heavy sentences.
+- Concise does not mean compressed: keep the linking words ("that", "which", "because"), and don't stack three or more nouns ("the policy for caching user sessions", not "user session cache policy").
 - Say each thing once. If information repeats, reorganize and merge it.
 - Limit emojis.
 - Use **bold** and *italic* to put emphasis or structure.
